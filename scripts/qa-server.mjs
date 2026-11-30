@@ -31,6 +31,7 @@ await pg.exec(await readFile('migrations/015_telegram_request_access.sql','utf8'
 await pg.exec(await readFile('migrations/016_phone_coordination.sql','utf8'));
 await pg.exec(await readFile('migrations/017_manual_subscription_payment.sql','utf8'));
 await pg.exec(await readFile('migrations/018_telegram_contact_account.sql','utf8'));
+await pg.exec(await readFile('migrations/019_partner_profiles.sql','utf8'));
 await pg.exec(`
  INSERT INTO partners(name,phone,address,category,hours,region,price,contract_status)
  VALUES('QA hamkor','+998901111115','QA Qarshi','legal','09:00-18:00','Qashqadaryo',0,'active');

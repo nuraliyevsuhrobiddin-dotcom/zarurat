@@ -39,6 +39,8 @@ if(env.SUPABASE_URL&&env.SUPABASE_SERVICE_ROLE_KEY){
  catch{add('Migration 016: phone coordination',false,'Apply migrations/016_phone_coordination.sql after 015.');}
  try{add('Migration 017: manual subscription payment',await db('rpc/zar_manual_payment_ready',{method:'POST',body:{}})===true,'Apply migrations/017_manual_subscription_payment.sql after 016.');}
  catch{add('Migration 017: manual subscription payment',false,'Apply migrations/017_manual_subscription_payment.sql after 016.');}
+ try{add('Migration 019: partner photo and description',await db('rpc/zar_partner_profiles_ready',{method:'POST',body:{}})===true,'Apply migrations/019_partner_profiles.sql after 018.');}
+ catch{add('Migration 019: partner photo and description',false,'Apply migrations/019_partner_profiles.sql after 018.');}
  if(env.FEATURE_STAGE2==='true'||telegramReady(env)||telegramFeaturesRequested){
   for(const [table,fields] of [['users','blocked_at,phone_verified_at,telegram_chat_id'],['telegram_links','token_hash'],['otp_challenges','id']]){
    try{await db(table,{query:`select=${fields}&limit=0`});add(`Migration 002: ${table}`,true);}

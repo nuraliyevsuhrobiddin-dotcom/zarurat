@@ -5,6 +5,7 @@ import {publicConfig} from '../public/supabase-api.js';
 import {normalizeLogin} from '../public/auth-input.js';
 import {packageValue,packageTiers} from '../public/package-tiers.js';
 import {stage2} from './providers.mjs';
+import {withProfile,partnerView} from './partner-profile.mjs';
 
 export const partnerInput=body=>({name:text(body.name,'Nomi',2,150),phone:phone(body.phone),address:text(body.address,'Manzil',2,250),category:choice(body.category,publicConfig.categories.map(c=>c.id),'Yo‘nalish'),hours:text(body.hours,'Ish vaqti',2,100),region:choice(body.region,publicConfig.regions,'Hudud'),price:integer(body.price,'Narx',0,1000000000),contract_status:choice(body.contractStatus,['active','pending','expired'],'Shartnoma')});
 const safeProfile=u=>({id:u.id,name:u.name,phone:u.phone,login:u.login,role:u.role});
@@ -20,11 +21,11 @@ export async function handleAdminEditing({path,method,user,body,db,env}){
  const table=partner?'partners':profile?'users':'packages';
  const [current]=await db(table,{query:query({id:`eq.${id}`,limit:1})});
  if(!current)throw new HttpError(404,'Ma’lumot topilmadi.');
- if(method==='GET')return partner?{partner:{...current,contractStatus:current.contract_status}}:profile?{user:safeProfile(current)}:{package:current};
+ if(method==='GET')return partner?{partner:partnerView(current)}:profile?{user:safeProfile(current)}:{package:current};
  if(partner){
-  const [updated]=await db('partners',{method:'PATCH',query:query({id:`eq.${id}`}),body:partnerInput(body)});
+  const [updated]=await db('partners',{method:'PATCH',query:query({id:`eq.${id}`}),body:await withProfile(db,partnerInput(body),body)});
   if(!updated)throw new HttpError(404,'Hamkor topilmadi.');
-  return {partner:{...updated,contractStatus:updated.contract_status}};
+  return {partner:partnerView(updated)};
  }
  if(profile){
   const changes={name:text(body.name,'Ism',2,100),phone:phone(body.phone),login:normalizeLogin(text(body.login,'Login',3,100))};

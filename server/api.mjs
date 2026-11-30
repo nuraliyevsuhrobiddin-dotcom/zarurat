@@ -4,6 +4,7 @@ import {requireUnusedBenefit} from './benefit-usage.mjs';
 import {leadSource,recordLeadSource,alertStaffNewRequest} from './staff-alerts.mjs';
 import {normalizeTrackingKey,shortenTrackingKey} from './tracking-key.mjs';
 import {arrangePartner,removeArrangedPartner,partnerCaseCounts} from './case-partners.mjs';
+import {withProfile,partnerView,partnerPhoto} from './partner-profile.mjs';
 import { createDatabase, HttpError, query } from './db.mjs';
 import { digest, sessionCookie, currentUser, createSession, hashPassword, requireRole, validateOrigin, rateLimit } from './security.mjs';
 import { compare } from 'bcryptjs';
@@ -97,6 +98,14 @@ export function createHandler({ db = createDatabase(), env = process.env } = {})
       const secure = Boolean(env.PUBLIC_ORIGIN?.startsWith('https://') || env.VERCEL_URL);
       const rpc = (name, args) => db(`rpc/${name}`, { method: 'POST', body: args });
       let result;
+      const photoMatch = method === 'GET' && path.match(/^\/partners\/(\d+)\/photo$/);
+      if (photoMatch) {
+        // Partner photos are served as images so <img> can show them; staff only.
+        requireRole(user,staff);
+        const image = await partnerPhoto(db,integer(photoMatch[1],'ID'));
+        res.statusCode=200;res.setHeader('Content-Type',image.type);res.setHeader('Cache-Control','private, max-age=604800, immutable');res.setHeader('X-Content-Type-Options','nosniff');
+        res.end(image.bytes);return;
+      }
       const editResult=await handleAdminEditing({path,method,user,body,db,env});
       const accountResult=await handleAccount({path,method,user,body,req,db,env});
       const paymentResult=await handlePaymentRoute({path,method,user,body,req,db,env});
@@ -241,11 +250,11 @@ export function createHandler({ db = createDatabase(), env = process.env } = {})
           requireRole(user,staff);
           if (method === 'GET') {
             const [list,counts] = await Promise.all([rows(db,'partners',{order:'id.desc'}),partnerCaseCounts(db)]);
-            result = { partners: list.map(p=>({...p,contractStatus:p.contract_status,caseCount:counts[p.id]||0})) };
+            result = { partners: list.map(p=>({...partnerView(p),caseCount:counts[p.id]||0})) };
           }
           else if (method === 'POST') {
             const row = partnerInput(body);
-            result = { partner: (await db('partners',{method:'POST',body:row}))[0] };
+            result = { partner: partnerView((await db('partners',{method:'POST',body:await withProfile(db,row,body)}))[0]) };
           }
         } else if (['/team','/clients','/users'].includes(path) && method === 'GET') {
           requireRole(user,path === '/users' ? ['director'] : staff);
