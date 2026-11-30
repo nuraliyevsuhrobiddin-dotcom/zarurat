@@ -60,7 +60,7 @@ test('password form identifies the account before confirmation and escapes its n
  assert.match(html,/password-target/);assert.match(html,/&lt;target&gt;/);assert.match(html,/operator-7/);assert.match(html,/data-user="7"/);assert.doesNotMatch(html,/<target>/);
 });
 test('closing a loading case prevents a late response from reopening it',async()=>{
- const fn=source.slice(source.indexOf('async function caseDialog('),source.indexOf('\nfunction statusHelp'));
+ const fn=source.slice(source.indexOf('async function caseDialog('),source.indexOf('\nfunction partnerCallList('));
  let resolve,renders=0;const body={isConnected:true},modal={open:false,querySelector:()=>body};
  const context={routeVersion:1,modal,state:{},api:()=>new Promise(r=>{resolve=r;}),staff:()=>false,tr:v=>v,modalOpen(){modal.open=true;},renderCaseDialog(){renders++;},esc:v=>v};
  runInNewContext(fn,context);const pending=context.caseDialog(1);modal.open=false;body.isConnected=false;resolve({case:{id:1}});await pending;assert.equal(renders,0);

@@ -53,8 +53,11 @@ test('staff record the arranged partner once; customers can neither record nor s
  assert.equal((await call(`/cases/${caseId}/partners`,'director',{partnerId:1})).data.case.services.length,1);
  const history=(await pg.query("SELECT message,actor_name FROM history WHERE kind='partner'")).rows;
  assert.deepEqual(history,[{message:'Hamkor bilan kelishildi: Advokat Karimov',actor_name:'Operator'}]);
- // The customer is not told and does not receive partner details.
- assert.equal(await count('SELECT count(*)::int AS n FROM notifications'),notifications);
+ // The request moves on by itself and goes to the coordinator who arranged it.
+ assert.equal(res.data.case.status,'contacted');assert.equal(Number(res.data.case.coordinatorId),2);
+ // The customer hears only the new status, never the partner.
+ const sent=(await pg.query('SELECT event,message FROM notifications ORDER BY id')).rows.slice(notifications);
+ assert.deepEqual(sent.map(n=>n.event),['case.status_changed']);assert.doesNotMatch(JSON.stringify(sent),/Karimov|905555555/);
  const own=await call(`/cases/${caseId}`,'client');
  assert.equal(own.statusCode,200);assert.deepEqual(own.data.case.services,[]);
  assert.doesNotMatch(JSON.stringify(own.data),/Karimov|905555555/);
@@ -76,12 +79,14 @@ test('removing is recorded, closed requests are locked and closing completes the
  assert.equal((await call(`/cases/${caseId}/partners/${serviceId}/remove`,'client',{})).statusCode,403);
  const removed=await call(`/cases/${caseId}/partners/${serviceId}/remove`,'operator',{});
  assert.equal(removed.statusCode,200);assert.equal(removed.data.case.services[0].status,'cancelled');
+ // With no partner left, the request is back to the specialist search.
+ assert.equal(removed.data.case.status,'searching');
  assert.equal((await pg.query("SELECT message FROM history WHERE kind='partner' ORDER BY id DESC LIMIT 1")).rows[0].message,'Hamkor olib tashlandi: Advokat Karimov');
  assert.equal((await call(`/cases/${caseId}/partners/${serviceId}/remove`,'operator',{})).statusCode,404);
  assert.equal((await call('/partners','operator')).data.partners.find(p=>p.name==='Advokat Karimov').caseCount,0);
  assert.equal((await call('/cases?partnerId=1','operator')).data.cases.length,0);
  // Recorded again, then the request is closed: the record is completed and locked.
- assert.equal((await call(`/cases/${caseId}/partners`,'operator',{partnerId:1})).statusCode,200);
+ assert.equal((await call(`/cases/${caseId}/partners`,'operator',{partnerId:1})).data.case.status,'contacted');
  assert.equal((await call(`/cases/${caseId}`,'operator',{status:'completed'},'PATCH')).statusCode,200);
  assert.deepEqual((await pg.query('SELECT status FROM services ORDER BY id')).rows.map(r=>r.status),['cancelled','completed']);
  const locked=await call(`/cases/${caseId}/partners`,'operator',{partnerId:1});

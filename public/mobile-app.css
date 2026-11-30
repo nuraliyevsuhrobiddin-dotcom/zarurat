@@ -1157,3 +1157,13 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .arranged-partners li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #b9e2c8;border-radius:10px;background:#effaf3;overflow-wrap:anywhere}
 .partner-picker{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .partner-picker select{flex:1 1 220px;min-width:0}
+
+/* Coordinator flow: the status moves with the buttons and finished steps are ticked.
+   Note, responsible staff and cancelling are separate sections. */
+.flow-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px}
+.flow-status small{flex-basis:100%;color:#52647b;font-size:12.5px}
+.coordinator-flow li.done>strong{color:#15803d}
+.coordinator-flow li.done>strong svg{width:16px;height:16px;vertical-align:-2px}
+.case-owner>p{margin:0 0 8px}
+.case-cancel{margin-top:16px;padding-top:14px;border-top:1px solid #e2e8f0}
+.case-cancel h4{margin:0 0 8px;font-size:1rem;color:#b42318}

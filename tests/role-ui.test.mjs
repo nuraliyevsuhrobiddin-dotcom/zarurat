@@ -44,6 +44,10 @@ test('coordinator works by phone: call, matching partner phones, note and close 
  assert.doesNotMatch(html,/Doctor|Expired lawyer/);
  assert.match(html,/data-action="case-finish" data-id="1"/);assert.doesNotMatch(html,/case-finish[^>]*disabled/);
  assert.match(html,/case-update-form/);assert.match(html,/name="note"/);
+ // The status is not picked by hand; note, responsible staff and cancelling are separate.
+ assert.doesNotMatch(html,/name="status"/);assert.match(html,/class="flow-status"/);assert.doesNotMatch(html,/<li class="done">/);
+ for(const form of ['case-note-form','case-assign-form','case-cancel-form'])assert.match(html,new RegExp(`id="${form}"`));
+ assert.match(html,/Hali hech kim olmagan/);
  assert.doesNotMatch(html,/service-add-form|service-update-form|name="partnerId"|Hamkorni biriktirish/);
  assert.match(html,/INTERNAL TIMELINE/);assert.match(html,/Mijoz bahosi/);assert.doesNotMatch(html,/feedback-form/);
 });
@@ -55,6 +59,8 @@ test('coordinator records the partner arranged by phone and can remove it',()=>{
  assert.doesNotMatch(fresh,/arranged-partners/);
  const {html}=render('operator',{services:[{id:4,title:'Telefon orqali kelishildi',status:'accepted',partnerId:1,partnerName:'Legal partner',partnerPhone:'+998905555555'},{id:5,title:'Old',status:'cancelled',partnerId:2,partnerName:'Doctor'}]});
  assert.match(html,/Gaplashilgan/);assert.doesNotMatch(html,/data-action="case-contact"/);
+ // Calling and arranging are ticked as done.
+ assert.equal((html.match(/<li class="done">/g)||[]).length,2);
  assert.match(html,/Kelishilgan hamkor/);assert.match(html,/<b>Legal partner<\/b> <a href="tel:\+998905555555"/);
  assert.match(html,/data-action="case-partner-remove" data-id="1" data-service="4"/);
  // The arranged partner is not offered again; a removed one is offered again.
