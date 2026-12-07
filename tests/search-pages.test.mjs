@@ -10,9 +10,9 @@ test('search pages have real canonical URLs and service-specific enquiry links w
  const cache=resolve('.cache');await mkdir(cache,{recursive:true});const dir=await mkdtemp(join(cache,'seo-tests-'));
  try{
   await writeFile(join(dir,'index.html'),await readFile('public/index.html','utf8'));
-  const result=await buildSearchPages(dir);assert.equal(result.pages,18);
+  const result=await buildSearchPages(dir);assert.equal(result.pages,21);
   const sitemap=await readFile(join(dir,'sitemap.xml'),'utf8');
-  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(new Set(urls).size,18);
+  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(new Set(urls).size,21);
   assert.ok(urls.every(u=>u.startsWith(searchOrigin+'/')&&!/[#?]/.test(u)));
   const titles=new Set();
   for(const url of urls){
@@ -21,7 +21,7 @@ test('search pages have real canonical URLs and service-specific enquiry links w
    assert.equal((html.match(/<h1[\s>]/g)||[]).length,1);
    const title=html.match(/<title>(.*?)<\/title>/)[1];assert.ok(!titles.has(title));titles.add(title);
    for(const match of html.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g))assert.doesNotThrow(()=>JSON.parse(match[1]));
-   assert.doesNotMatch(html,/noindex|password_hash|trackingToken|service_role|SUPABASE_SERVICE_ROLE_KEY/);
+   assert.doesNotMatch(html,/noindex|password_hash|trackingToken|service_role|SUPABASE_SERVICE_ROLE_KEY|undefined/);
   }
   for(const c of publicConfig.categories){const html=await readFile(join(dir,'xizmatlar',serviceSlugs[c.id],'index.html'),'utf8');assert.ok(html.includes(`/#request?category=${c.id}`));assert.ok(html.includes('"@type":"Service"'));}
   const contact=await readFile(join(dir,'aloqa/index.html'),'utf8');assert.ok(contact.includes('Yoshlar texnoparki'));assert.ok(contact.includes('24/7'));

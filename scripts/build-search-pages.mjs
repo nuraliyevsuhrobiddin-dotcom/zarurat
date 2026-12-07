@@ -6,11 +6,14 @@ import {serviceContent} from '../public/service-content.js';
 import {siteContent} from '../public/site-content.js';
 
 export const searchOrigin='https://www.zaruriyat.uz';
-export const serviceSlugs={legal:'huquqiy-yordam',psychology:'psixolog',medical:'tibbiy-mutaxassis',children:'bolalar-uchun-yordam',elderly:'keksalar-uchun-yordam',women:'ayollar-uchun-yordam',business:'tadbirkorlik-maslahati',bank:'bank-kredit-maslahati',documents:'hujjatlar',nanny:'enaga',care:'qarovchi',cleaning:'uy-tozalash',repair:'usta-tamirlash',other:'kerakli-xizmatni-aniqlash'};
+export const serviceSlugs={legal:'huquqiy-yordam',psychology:'psixolog',medical:'tibbiy-mutaxassis',speech:'logoped',defectology:'defektolog',massage:'massaj',children:'bolalar-uchun-yordam',elderly:'keksalar-uchun-yordam',women:'ayollar-uchun-yordam',business:'tadbirkorlik-maslahati',bank:'bank-kredit-maslahati',documents:'hujjatlar',nanny:'enaga',care:'qarovchi',cleaning:'uy-tozalash',repair:'usta-tamirlash',other:'kerakli-xizmatni-aniqlash'};
 const preparation={
  legal:'Masalangiz aliment, nikoh, meros yoki mulk bilan bog‘liqligini yozing. Hujjat bor-yo‘qligini koordinator bilan aniqlashtirasiz.',
  psychology:'Kim uchun maslahat kerakligi, qulay vaqt va maslahat shakli bo‘yicha istagingizni yozishingiz mumkin.',
  medical:'Qaysi mutaxassis yoki klinika kerakligi va qabul uchun qulay vaqtni ayting. Platforma tashxis qo‘ymaydi; qabulni tashkil etishga ko‘maklashadi.',
+ speech:'Kim uchun kerakligi (bola yoki katta yoshli), yoshi va nutqda qanday qiyinchilik borligini yozing. Mashg‘ulot vaqti koordinator bilan kelishiladi.',
+ defectology:'Bolaning yoshi, rivojlanishdagi qaysi qiyinchilik sizni xavotirga solayotgani va mutaxassis xulosasi bor-yo‘qligini yozing.',
+ massage:'Qanday massaj kerakligi, kim uchun, uyda yoki markazda o‘tkazish va qulay vaqtni yozing. Shifokor tavsiyasi bo‘lsa, uni ham ayting.',
  children:'Bolaning yoshi va qanday kundalik yordam yoki maslahat kerakligini qisqacha tushuntiring.',
  elderly:'Yaqiningizga kundalik yordam, hujjat yoki qabulni tashkil etishdan qaysi biri kerakligini ayting.',
  women:'Oilaviy, huquqiy yoki maslahatga oid vaziyatingizni qisqacha yozing. Kerakli yo‘nalish suhbatda aniqlashtiriladi.',

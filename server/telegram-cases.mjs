@@ -34,10 +34,17 @@ const B={new:'📝 Murojaat yuborish',cases:'📋 Murojaatlarim',services:'🗂 
 const menu=keyboard([[B.new],[B.cases,B.services],[B.tariffs,B.contact]]);
 const cancel=keyboard([[B.cancel,B.home]],'Vaziyatni shu yerga yozing…');
 const phoneRequest=keyboard([[{text:B.phone,request_contact:true}],[B.home]],'Pastdagi tugmani bosing');
-const categoryIcons={legal:'⚖️',psychology:'💬',medical:'🩺',children:'🧒',elderly:'👴',women:'🌷',business:'💼',bank:'🏦',documents:'📄',nanny:'🧸',care:'🤝',cleaning:'🧹',repair:'🛠',other:'📌'};
+const categoryIcons={legal:'⚖️',psychology:'💬',medical:'🩺',speech:'🗣',defectology:'🧩',massage:'💆',children:'🧒',elderly:'👴',women:'🌷',business:'💼',bank:'🏦',documents:'📄',nanny:'🧸',care:'🤝',cleaning:'🧹',repair:'🛠',other:'📌'};
 const categoryLabel=c=>`${categoryIcons[c.id]||'📌'} ${c.name}`;
 const pairs=items=>Array.from({length:Math.ceil(items.length/2)},(_,i)=>items.slice(i*2,i*2+2));
-const categoryMenu=keyboard([...pairs(publicConfig.categories.map(categoryLabel)),[B.cancel,B.home]],'Yo‘nalishni tanlang');
+const categoryMenu=categories=>keyboard([...pairs(categories.map(categoryLabel)),[B.cancel,B.home]],'Yo‘nalishni tanlang');
+// The bot's database step accepts Logoped, Defektolog and Massaj only after migration 020.
+// Until then they stay off the bot menu, so nobody picks a choice the bot would refuse.
+const newCategories=['speech','defectology','massage'];
+async function botCategories(db){
+ const ready=await db('rpc/zar_service_categories_ready',{method:'POST',body:{}}).then(value=>value===true).catch(()=>false);
+ return ready?publicConfig.categories:publicConfig.categories.filter(c=>!newCategories.includes(c.id));
+}
 const caseMenu=cases=>keyboard([...pairs(cases.map(c=>c.number)),[B.new,B.home]]);
 const money=value=>String(value).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 const categoryName=id=>publicConfig.categories.find(c=>c.id===id)?.name||id;
@@ -51,8 +58,8 @@ const texts={
  description:`✍️ Vaziyatingizni yozing\n${steps(1)}\n\nMuammoingizni bitta xabarda qisqacha yozing (kamida 10 belgi).\nMasalan: «Aliment bo‘yicha maslahat kerak, ertaga tushdan keyin qulay».\n\n🎙 Ovozli xabar va rasm qabul qilinmaydi — iltimos, matn bilan yozing.`
 };
 
-function servicesText(){
- return '🗂 ZARURIYAT · Xizmatlar\n\n'+publicConfig.categories.map(categoryLabel).join('\n')+'\n\nNarx va vaqt koordinator bilan oldindan kelishiladi.\nMurojaat yuborish uchun «📝 Murojaat yuborish» tugmasini bosing.';
+function servicesText(categories){
+ return '🗂 ZARURIYAT · Xizmatlar\n\n'+categories.map(categoryLabel).join('\n')+'\n\nNarx va vaqt koordinator bilan oldindan kelishiladi.\nMurojaat yuborish uchun «📝 Murojaat yuborish» tugmasini bosing.';
 }
 // How to pay outside the site's card checkout. 'photo': the bank QR code is attached to this
 // message; 'site': it could not be attached, so point to the site; otherwise the bank account.
@@ -106,7 +113,7 @@ export async function handleTelegramCases(m,db,env){
  const send=(text,reply_markup=menu)=>telegram('sendMessage',{chat_id:m.chat.id,text,reply_markup},env);
  if(!await channelMember(m.from?.id,env)){const prompt=channelPrompt(env);await send(prompt.text,prompt.reply_markup);return true;}
  const rpc=(name,body)=>db(`rpc/${name}`,{method:'POST',body});
- if(['/services',B.services].includes(text)){await send(servicesText());return true;}
+ if(['/services',B.services].includes(text)){await send(servicesText(await botCategories(db)));return true;}
  if(['/tariffs','/tarif',B.tariffs].includes(text)){await sendWithQr(m.chat.id,tariffsText,{inline_keyboard:[[{text:'💳 Tarifni tanlash',url:origin+'/#family'}]]},origin,env);return true;}
  // Older keyboards may still show the removed help and cabinet buttons.
  if(['/contact','/help',B.contact,'❓ Yordam','🌐 Shaxsiy kabinet'].includes(text)){await send(contactText(),contactButtons(origin));return true;}
@@ -153,7 +160,7 @@ export async function handleTelegramCases(m,db,env){
  if(state==='duplicate')return true;
  if(linkedNow)await send(linkedNow==='created'?'✅ Raqamingiz tasdiqlandi va ZARURIYAT hisobingiz ochildi.\nSaytga kirish kerak bo‘lsa, «Parolni tiklash» orqali parol o‘rnatasiz.':'✅ Raqamingiz tasdiqlandi. ZARURIYAT hisobingiz shu Telegramga ulandi.',{remove_keyboard:true});
  if(state==='unlinked')await send(texts.phone,phoneRequest);
- else if(state==='category')await send(texts.category,categoryMenu);
+ else if(state==='category')await send(texts.category,categoryMenu(await botCategories(db)));
  else if(state==='description')await send(texts.description,cancel);
  else if(state==='confirm')await send(`📨 Murojaatni tekshiring\n${steps(2)}\n\n🗂 Yo‘nalish: ${categoryName(result.category)}\n✍️ Vaziyat: ${result.description||'—'}\n👤 Ism: ${result.name||'—'}\n📞 Telefon: ${result.phone||'—'}\n\nYuborish orqali murojaatni ko‘rib chiqish, siz bilan bog‘lanish va zarur ma’lumotlarni xizmat ko‘rsatuvchiga berish uchun shaxsiy ma’lumotlaringiz qayta ishlanishiga rozilik bildirasiz.\n\nHammasi to‘g‘rimi?`,keyboard([[B.submit],[B.cancel,B.home]]));
  else if(state==='created'){await shortenTrackingKey(db,result.case.id);await send(`✅ Murojaatingiz qabul qilindi!\n\n🎫 ${result.case.number}\n${statusLabel(result.case.status)}\n\n📞 Koordinator tez orada sizga qo‘ng‘iroq qiladi — telefoningiz yoqiq tursin.\n🔔 Holat o‘zgarsa, shu yerga xabar keladi.`,caseMenu([result.case]));return {created:result.case.number,caseId:result.case.id};}

@@ -1,7 +1,9 @@
 // Display text only; existing request IDs and access rules stay stable.
 export const categoryTitles = {
  legal:['Huquqiy maslahat','Ҳуқуқий маслаҳат'], psychology:['Psixologik maslahat','Психологик маслаҳат'],
- medical:['Shifokorga yo‘naltirish','Шифокорга йўналтириш'], children:['Bolalar uchun yordam','Болалар учун ёрдам'],
+ medical:['Shifokorga yo‘naltirish','Шифокорга йўналтириш'],
+ speech:['Logoped xizmati','Логопед хизмати'], defectology:['Defektolog xizmati','Дефектолог хизмати'], massage:['Massaj xizmati','Массаж хизмати'],
+ children:['Bolalar uchun yordam','Болалар учун ёрдам'],
  elderly:['Keksalar uchun yordam','Кексалар учун ёрдам'], women:['Ayollar uchun yordam','Аёллар учун ёрдам'],
  business:['Tadbirkorlik bo‘yicha maslahat','Тадбиркорлик бўйича маслаҳат'], bank:['Bank va kredit bo‘yicha maslahat','Банк ва кредит бўйича маслаҳат'],
  documents:['Hujjatlar bo‘yicha yordam','Ҳужжатлар бўйича ёрдам'], nanny:['Enaga topish','Энага топиш'],

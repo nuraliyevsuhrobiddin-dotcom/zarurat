@@ -3,6 +3,7 @@ import { categoryTitles } from './interface-copy.js';
 export const publicConfig = {
   categories: [
     ['legal', 'Huquqiy yordam'], ['psychology', 'Psixolog'], ['medical', 'Tibbiy xizmat'],
+    ['speech', 'Logoped'], ['defectology', 'Defektolog'], ['massage', 'Massaj'],
     ['children', 'Bolalar'], ['elderly', 'Keksalar'], ['women', 'Ayollar'],
     ['business', 'Tadbirkorlik'], ['bank', 'Bank / kredit'], ['documents', 'Hujjatlar'],
     ['nanny', 'Enaga'], ['care', 'Qarovchi'], ['cleaning', 'Klining'], ['repair', 'Usta'], ['other', 'Boshqa']
