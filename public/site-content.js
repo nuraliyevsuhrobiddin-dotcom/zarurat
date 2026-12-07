@@ -10,6 +10,8 @@
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Qarshi%20Yoshlar%20texnoparki',
   coordinator: { image: '', name: { lat: '', cyr: '' } },
   center: { image: '/images/qarshi-center.jpg' },
+  // The company responsible for customer data, named on the privacy page (as on its bank QR code).
+  legalName: { lat: '«ZARURIYAT CENTER» MChJ', cyr: '«ZARURIYAT CENTER» МЧЖ' },
   // Company (MChJ) bank account for payments outside Payme. Empty fields stay hidden;
   // until they are filled, clients are asked to get the details from a coordinator.
   bank: { company: '', account: '', bank: '', mfo: '', inn: '' },

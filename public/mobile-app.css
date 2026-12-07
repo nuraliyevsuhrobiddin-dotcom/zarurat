@@ -923,7 +923,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
  #app[data-page=home] .hero-copy>p { max-width:38ch; }
  #app[data-page=home] .hero-actions { flex-direction:column; align-items:stretch; }
  #app[data-page=home] .hero-actions .btn { width:100%; flex:auto; min-height:48px; font-size:14px; }
- .mobile-home-shortcuts { margin-top:0; padding-top:0; }
+ .mobile-home-shortcuts { margin-top:18px; padding-top:0; }
  .mobile-home-shortcuts h2 { margin-bottom:12px; font-size:17px; }
  .mobile-menu-group .app-menu-list,
  .home-shortcut-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; border:0; border-radius:0; box-shadow:none; background:transparent; overflow:visible; }
