@@ -20,6 +20,8 @@ export function createDatabase(env = process.env) {
     if (!response.ok) {
       if (data?.code === '23505') throw new HttpError(409, 'Bu yozuv allaqachon mavjud.');
       if (data?.code === 'P0001') throw new HttpError(400, data.message);
+      // A delete refused because other records still point at the row.
+      if (data?.code === '23503') throw new HttpError(409, 'Bu yozuvga boshqa ma’lumotlar bog‘langan, shuning uchun uni o‘chirib bo‘lmaydi.');
       // Never disclose SQL, credentials, table structure or raw database errors to visitors.
       throw new HttpError(503, 'Ma’lumotni saqlash yoki olish imkoni bo‘lmadi. Qayta urinib ko‘ring.');
     }

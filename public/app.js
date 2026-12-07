@@ -810,7 +810,28 @@ function casesPage(){
 <button class="case-tab ${f.tab==='completed'?'active':''}" data-action="case-tab" data-tab="completed">${isCyr?'Якунланган мурожаатлар':'Yakunlangan murojaatlar'}</button>
 <button class="case-tab ${f.tab==='cancelled'?'active':''}" data-action="case-tab" data-tab="cancelled">${pageLabel('Bekor qilinganlar','Бекор қилинганлар')}</button>
 </div>`:'';
- return `${pageHeading(staff()?(isCyr?'Мурожаатлар':'Murojaatlar'):(isCyr?'Мурожаатларим':'Murojaatlarim'),staff()?(isCyr?'Мурожаатни очинг → мижозга қўнғироқ қилинг → натижани белгиланг.':'Murojaatni oching → mijozga qo‘ng‘iroq qiling → natijani belgilang.'):(isCyr?'Ҳар бир мурожаатнинг ҳолати ва натижаларини кузатинг.':'Har bir murojaatning holati va natijalarini kuzating.'),!(mobileViewport()&&state.user.role==='client')?newRequestButton():'')}${clientNotice}${tabsHtml}<div class="filters"><input type="search" id="case-search" aria-label="${tr('Murojaat qidirish')}" placeholder="${isCyr?'Рақам, исм, телефон ёки калит сўз…':'Raqam, ism, telefon yoki kalit so‘z…'}" value="${esc(f.search)}"><select id="case-status" aria-label="${tr('Holat bo‘yicha filtr')}">${options(flowStatuses.map(id=>({id,name:statusNames[id]})),f.status,isCyr?'Барча ҳолатлар':'Barcha holatlar')}</select><select id="case-category" aria-label="${tr('Yo‘nalish bo‘yicha filtr')}">${options(state.config.categories,f.category,isCyr?'Барча йўналишлар':'Barcha yo‘nalishlar')}</select>${staff()?`<select id="case-assignee" aria-label="${pageLabel('Mas’ul xodim bo‘yicha','Масъул ходим бўйича')}">${options([{id:'me',name:pageLabel('Menga biriktirilgan','Менга бириктирилган')},{id:'unassigned',name:pageLabel('Mas’ul belgilanmagan','Масъул белгиланмаган')}],f.assignee||'',pageLabel('Barcha mas’ullar','Барча масъуллар'))}</select>`:''}</div><div id="case-results" ${staff()?'class="panel"':''}>${state.cases.length?(staff()?caseTable(state.cases):caseCards(state.cases)):emptyCaseResults()}</div><div id="cases-pagination">${casePagination()}</div>`;
+ return `${pageHeading(staff()?(isCyr?'Мурожаатлар':'Murojaatlar'):(isCyr?'Мурожаатларим':'Murojaatlarim'),staff()?(isCyr?'Мурожаатни очинг → мижозга қўнғироқ қилинг → натижани белгиланг.':'Murojaatni oching → mijozga qo‘ng‘iroq qiling → natijani belgilang.'):(isCyr?'Ҳар бир мурожаатнинг ҳолати ва натижаларини кузатинг.':'Har bir murojaatning holati va natijalarini kuzating.'),!(mobileViewport()&&state.user.role==='client')?newRequestButton():'')}${clientNotice}${tabsHtml}<div class="filters"><input type="search" id="case-search" aria-label="${tr('Murojaat qidirish')}" placeholder="${isCyr?'Рақам, исм, телефон ёки калит сўз…':'Raqam, ism, telefon yoki kalit so‘z…'}" value="${esc(f.search)}"><select id="case-status" aria-label="${tr('Holat bo‘yicha filtr')}">${options(flowStatuses.map(id=>({id,name:statusNames[id]})),f.status,isCyr?'Барча ҳолатлар':'Barcha holatlar')}</select><select id="case-category" aria-label="${tr('Yo‘nalish bo‘yicha filtr')}">${options(state.config.categories,f.category,isCyr?'Барча йўналишлар':'Barcha yo‘nalishlar')}</select>${staff()?`<select id="case-assignee" aria-label="${pageLabel('Mas’ul xodim bo‘yicha','Масъул ходим бўйича')}">${options([{id:'me',name:pageLabel('Menga biriktirilgan','Менга бириктирилган')},{id:'unassigned',name:pageLabel('Mas’ul belgilanmagan','Масъул белгиланмаган')}],f.assignee||'',pageLabel('Barcha mas’ullar','Барча масъуллар'))}</select>`:''}</div><div id="case-results" ${staff()?'class="panel"':''}>${state.cases.length?(staff()?caseTable(state.cases):caseCards(state.cases)):emptyCaseResults()}</div><div id="cases-pagination">${casePagination()}</div>${state.user.role==='director'?caseCleanupPanel():''}`;
+}
+// Director only: remove old requests for good. Today's requests and those that used a
+// subscription or package consultation always stay (the server enforces both).
+const tashkentToday=()=>new Date(Date.now()+5*3600e3).toISOString().slice(0,10);
+function caseCleanupPanel(){
+ const today=tashkentToday();
+ return `<details class="detail-section case-extra case-cleanup" id="case-cleanup"><summary>${pageLabel('Eski murojaatlarni o‘chirish','Эски мурожаатларни ўчириш')}</summary><form id="case-cleanup-form">${formError}<p class="small-text muted">${pageLabel('Tanlangan kundan oldin kelgan murojaatlar butunlay o‘chiriladi: tarixi, fayllari, qaydlari va hamkor yozuvlari bilan. Qaytarib bo‘lmaydi. Obuna yoki paket maslahati ishlatilgan murojaatlar qoladi.','Танланган кундан олдин келган мурожаатлар бутунлай ўчирилади: тарихи, файллари, қайдлари ва ҳамкор ёзувлари билан. Қайтариб бўлмайди. Обуна ёки пакет маслаҳати ишлатилган мурожаатлар қолади.')}</p>${field('before',pageLabel('Shu kundan oldin kelganlar','Шу кундан олдин келганлар'),'date',today,`required max="${today}"`)}<p class="case-cleanup-preview" id="case-cleanup-preview" aria-live="polite"></p><label class="check-label"><input type="checkbox" name="confirm" required><span>${pageLabel('Qaytarib bo‘lmasligini tushunaman','Қайтариб бўлмаслигини тушунаман')}</span></label><div class="form-actions"><button class="btn danger small" type="submit" disabled>${icon('close')} ${pageLabel('Butunlay o‘chirish','Бутунлай ўчириш')}</button></div></form></details>`;
+}
+// Shows how many requests the chosen date would remove before anything is deleted.
+let cleanupPreviewRun=0;
+async function previewCaseCleanup(){
+ const form=$('#case-cleanup-form');if(!form)return;
+ const out=$('#case-cleanup-preview',form),button=form.querySelector('[type="submit"]'),run=++cleanupPreviewRun;
+ out.textContent=pageLabel('Hisoblanmoqda…','Ҳисобланмоқда…');button.disabled=true;
+ try{
+  const result=await api('/cases/cleanup?before='+encodeURIComponent(form.elements.before.value));
+  if(run!==cleanupPreviewRun||!form.isConnected)return;
+  out.innerHTML=(result.deletable?`<b>${pageLabel(`${result.deletable} ta murojaat o‘chiriladi.`,`${result.deletable} та мурожаат ўчирилади.`)}</b>`:pageLabel('Bu kundan oldin o‘chiriladigan murojaat yo‘q.','Бу кундан олдин ўчириладиган мурожаат йўқ.'))
+   +(result.kept?` ${pageLabel(`${result.kept} tasida obuna ishlatilgan — ular qoladi.`,`${result.kept} тасида обуна ишлатилган — улар қолади.`)}`:'');
+  button.disabled=!result.deletable;
+ }catch(error){if(run===cleanupPreviewRun&&form.isConnected)out.textContent=error.message;}
 }
 function emptyCaseResults(){const f=state.filters;return state.user.role==='client'&&!f.search&&!f.status&&!f.category&&!f.overdue&&(!f.tab||f.tab==='all')?clientEmptyCases():empty(tr('Murojaat topilmadi'),tr('Qidiruv yoki filtrlarni o‘zgartiring.'));}
 function casePagination(){return `<p class="small-text muted">${tr('Topilgan murojaatlar:')} ${state.cases.length}${state.casesHasMore?' +':''}</p>${state.casesHasMore?`<button class="btn outline" data-action="cases-more">${tr('Yana yuklash')} ${icon('arrow')}</button>`:''}`;}
@@ -875,6 +896,11 @@ function caseUpdateForm(c){
  const settings=`<details class="detail-section case-extra case-settings"><summary>${pageLabel('Qo‘shimcha sozlamalar','Қўшимча созламалар')}</summary><form id="case-update-form" data-id="${c.id}" data-original-due-at="${esc(c.dueAt||'')}">${formError}<div class="form-grid">${selectField('priority',isCyr?'Муҳимлик':'Muhimlik',options([{id:'normal',name:isCyr?'Оддий':'Oddiy'},{id:'urgent',name:isCyr?'Шошилинч':'Shoshilinch'}],c.priority))}${field('dueAt',isCyr?'Бажариш муддати':'Bajarish muddati','datetime-local',c.dueAt?toLocalInput(c.dueAt):'')}${state.authOptions?.clarificationEnabled?selectField('category',tr('Xizmat yo‘nalishi'),options(state.config.categories,c.category))+selectField('region',tr('Hudud'),options(state.config.regions,c.region))+field('preferredTime',tr('Qulay vaqt'),'text',c.preferredTime||'Istalgan vaqt','required maxlength="150"'):''}</div><div class="form-actions"><button class="btn small" type="submit">${isCyr?'Сақлаш':'Saqlash'}</button></div></form><form id="case-cancel-form" class="case-cancel" data-id="${c.id}"><h4>${pageLabel('Murojaatni bekor qilish','Мурожаатни бекор қилиш')}</h4>${formError}${textareaField('reason',pageLabel('Bekor qilish sababi','Бекор қилиш сабаби'),'','required maxlength="2000"')}<div class="form-actions"><button class="btn outline small" type="submit">${pageLabel('Bekor qilish','Бекор қилиш')}</button></div></form></details>`;
  return note+owner+settings;
 }
+// Director only: delete one request for good, e.g. a test or duplicate request.
+function caseDeleteSection(c){
+ const label=c.number||String(c.id);
+ return `<details class="detail-section case-extra case-delete"><summary>${pageLabel('Murojaatni o‘chirish','Мурожаатни ўчириш')}</summary><form id="case-delete-form" data-id="${c.id}">${formError}<p class="small-text muted">${pageLabel('Murojaat butunlay o‘chiriladi: tarixi, fayllari, qaydlari va hamkor yozuvlari bilan. Qaytarib bo‘lmaydi, mijoz ham uni boshqa ko‘rmaydi.','Мурожаат бутунлай ўчирилади: тарихи, файллари, қайдлари ва ҳамкор ёзувлари билан. Қайтариб бўлмайди, мижоз ҳам уни бошқа кўрмайди.')}</p>${field('confirmNumber',pageLabel(`Tasdiqlash uchun raqamni yozing: ${label}`,`Тасдиқлаш учун рақамни ёзинг: ${label}`),'text','',`required autocomplete="off" placeholder="${esc(label)}"`)}<div class="form-actions"><button class="btn danger small" type="submit">${icon('close')} ${pageLabel('Butunlay o‘chirish','Бутунлай ўчириш')}</button></div></form></details>`;
+}
 function renderCaseDialog(c){
  const isStaff=staff(),inactive=terminal(c),isCyr=state.script==='cyr';let html='';
  if(!isStaff){html=caseReadOnly(c,c.trackingToken);if(c.trackingToken)html+=`<section class="detail-section"><h3>${tr("Maxfiy kuzatish kaliti")}</h3><div class="token-box"><code>${esc(c.trackingToken)}</code><button class="btn outline small" data-action="copy" data-text="${esc(c.trackingToken)}">${icon('copy')} Nusxalash</button></div></section>`;}
@@ -885,6 +911,7 @@ function renderCaseDialog(c){
   if(inactive)html+=arrangedSection(c);
   if(c.feedback)html+=`<section class="detail-section"><h3>${pageLabel('Mijoz bahosi','Мижоз баҳоси')}</h3><p>${esc(c.feedback.rating)} / 5</p><p>${esc(c.feedback.comment||'')}</p></section>`;
   html+=`<details class="detail-section case-extra"><summary>${isCyr?'Жараён ва ички қайдлар':'Jarayon va ichki qaydlar'}</summary>${timeline(c)}</details>`;
+  if(state.user.role==='director')html+=caseDeleteSection(c);
  }
  if(c.attachments?.length&&isStaff)html+=`<details class="detail-section case-extra"><summary>${pageLabel('Fayllar','Файллар')} · ${c.attachments.length}</summary><div class="file-list">${c.attachments.map(f=>attachmentButton(f)).join('')}</div></details>`;
  modalOpen(isCyr?'Мурожаат тафсилотлари':'Murojaat tafsilotlari',isStaff?pageLabel('Mijozga qo‘ng‘iroq qiling va natijani belgilang.','Мижозга қўнғироқ қилинг ва натижани белгиланг.'):pageLabel('Murojaatingiz holati va keyingi qadam.','Мурожаатингиз ҳолати ва кейинги қадам.'),html);
@@ -1263,8 +1290,11 @@ document.addEventListener('change',e=>{
  if(e.target.id==='notification-kind'){notificationLimit=20;refreshNotificationResults();}
  if(e.target.form?.id==='request-form')rememberRequestDraft(e.target.form);
  if(e.target.id==='partner-photo-file')choosePartnerPhoto(e.target);
+ if(e.target.name==='before'&&e.target.form?.id==='case-cleanup-form')previewCaseCleanup();
  if(e.target.name==='category'&&e.target.form?.id==='partner-form'&&$('#partner-category-help'))$('#partner-category-help').textContent=serviceCopy(e.target.value,'detail');
 });
+// <details> toggle events do not bubble, so this listens in the capture phase.
+document.addEventListener('toggle',e=>{if(e.target.id==='case-cleanup'&&e.target.open)previewCaseCleanup();},true);
 document.addEventListener('input',e=>{
  if(e.target.id==='team-search')refreshTeamResults();
  if(e.target.id==='notification-search'){notificationLimit=20;refreshNotificationResults();}
@@ -1327,6 +1357,18 @@ document.addEventListener('submit',async e=>{
    if(data.reason?.trim())body.note=data.reason.trim();
    const result=await api(`/cases/${form.dataset.id}`,body,'PATCH');await refreshSavedCase(result.case,version,sourceHash);
    toast({'case-note-form':pageLabel('Qayd saqlandi.','Қайд сақланди.'),'case-assign-form':pageLabel('Mas’ul xodim o‘zgardi.','Масъул ходим ўзгарди.'),'case-cancel-form':pageLabel('Murojaat bekor qilindi.','Мурожаат бекор қилинди.')}[form.id]||pageLabel('Murojaat yangilandi.','Мурожаат янгиланди.'));
+  }
+  else if(form.id==='case-delete-form'){
+   const result=await api(`/cases/${form.dataset.id}/delete`,{number:data.confirmNumber});
+   if(version!==routeVersion)return;
+   modalClose();if(location.hash!=='#cabinet/cases')location.hash='cabinet/cases';else await renderRoute();
+   toast(pageLabel(`${result.deleted} o‘chirildi.`,`${result.deleted} ўчирилди.`));
+  }
+  else if(form.id==='case-cleanup-form'){
+   const result=await api('/cases/cleanup',{before:data.before,confirm:data.confirm==='on'});
+   if(version!==routeVersion)return;
+   await renderRoute();
+   toast(pageLabel(`${result.deleted} ta murojaat o‘chirildi.`,`${result.deleted} та мурожаат ўчирилди.`));
   }
   else if(form.id==='partner-form'){await api(form.dataset.id?`/partners/${form.dataset.id}`:'/partners',{...data,price:Number(data.price)},form.dataset.id?'PATCH':'POST');await finishAdminSave(form,'cabinet/partners');toast(tr('Hamkor saqlandi.'));}
   else if(form.id==='profile-edit-form'){const result=await api(`/users/${form.dataset.id}/profile`,data,'PATCH');if(result.user.id===state.user.id)Object.assign(state.user,result.user);await finishAdminSave(form,form.dataset.return);toast(tr('Profil saqlandi.'));}

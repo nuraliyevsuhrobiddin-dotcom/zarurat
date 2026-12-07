@@ -5,6 +5,7 @@ import {leadSource,recordLeadSource,alertStaffNewRequest} from './staff-alerts.m
 import {normalizeTrackingKey,shortenTrackingKey} from './tracking-key.mjs';
 import {arrangePartner,removeArrangedPartner,partnerCaseCounts} from './case-partners.mjs';
 import {withProfile,partnerView,partnerPhoto} from './partner-profile.mjs';
+import {handleCaseDeletion} from './case-deletion.mjs';
 import { createDatabase, HttpError, query } from './db.mjs';
 import { digest, sessionCookie, currentUser, createSession, hashPassword, requireRole, validateOrigin, rateLimit } from './security.mjs';
 import { compare } from 'bcryptjs';
@@ -107,10 +108,12 @@ export function createHandler({ db = createDatabase(), env = process.env } = {})
         res.end(image.bytes);return;
       }
       const editResult=await handleAdminEditing({path,method,user,body,db,env});
+      const deletionResult=editResult===undefined?await handleCaseDeletion({path,method,user,body,url,db}):undefined;
       const accountResult=await handleAccount({path,method,user,body,req,db,env});
       const paymentResult=await handlePaymentRoute({path,method,user,body,req,db,env});
 
       if(editResult!==undefined)result=editResult;
+      else if(deletionResult!==undefined)result=deletionResult;
       else if(paymentResult!==undefined)result=paymentResult;
       else if(accountResult!==undefined)result=accountResult;
       else if(path==='/telegram/webhook'&&method==='POST')result=await handleTelegramWebhook(req,body,db,env);

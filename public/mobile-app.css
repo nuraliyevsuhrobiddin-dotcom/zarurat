@@ -1168,6 +1168,17 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .case-cancel{margin-top:16px;padding-top:14px;border-top:1px solid #e2e8f0}
 .case-cancel h4{margin:0 0 8px;font-size:1rem;color:#b42318}
 
+/* Director only: deleting a request, or old requests in bulk. Red so it is never mistaken. */
+.case-delete>summary,.case-cleanup>summary{color:#b42318}
+.case-cleanup{margin-top:24px;padding-top:4px;border-top:1px solid #e2e8f0}
+.case-cleanup form{max-width:520px}
+.case-cleanup .check-label{margin:12px 0}
+.case-cleanup-preview{margin:8px 0 0;min-height:1.5em;font-size:14px;color:#334155}
+.case-cleanup-preview b{color:#b42318}
+/* Red buttons stay red on phones, where the general button rule turns buttons blue. */
+.btn.danger:not(.outline){background:#fff1f0;color:#b42318;border:1.5px solid #fecaca;box-shadow:none}
+.btn.danger:not(.outline):disabled{opacity:.55}
+
 /* Partner photo: round in the partner list and call list, larger in the partner form. */
 .partner-avatar{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#eef3fb;color:#124ba9}
 .partner-avatar svg{width:20px;height:20px}

@@ -46,7 +46,10 @@ export function testDatabase(pg) { return async function db(resource,{method='GE
   const keys=Object.keys(body);keys.forEach(k=>assert.match(k,/^[a-z_]+$/));
   return (await pg.query(`INSERT INTO ${resource}(${keys.join(',')}) VALUES(${keys.map((k,i)=>'$'+(i+1)).join(',')}) RETURNING *`,keys.map(k=>body[k]))).rows;
  }
- if(method==='DELETE')return(await pg.query(`DELETE FROM ${resource}${where} RETURNING *`,values)).rows;
+ if(method==='DELETE'){
+  try{return(await pg.query(`DELETE FROM ${resource}${where} RETURNING *`,values)).rows;}
+  catch(error){if(error.code==='23503')throw new HttpError(409,'Bu yozuvga boshqa ma’lumotlar bog‘langan, shuning uchun uni o‘chirib bo‘lmaydi.');throw error;}
+ }
  if(method==='PATCH'){
   const sets=Object.entries(body).map(([key,value])=>{assert.match(key,/^[a-z_]+$/);values.push(value);return `${key}=$${values.length}`;});
   return(await pg.query(`UPDATE ${resource} SET ${sets.join(',')}${where} RETURNING *`,values)).rows;

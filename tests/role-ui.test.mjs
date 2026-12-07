@@ -28,7 +28,7 @@ const dialog=source.slice(source.indexOf('function partnerCallList('),source.ind
 function render(role,overrides={}){
  let html,title,subtitle;
  const c={id:1,number:'ZAR-000001',status:'reviewing',name:'Client',phone:'+998901234567',category:'legal',description:'Consultation',coordinatorId:null,services:[],attachments:[],history:[],feedback:role==='operator'?{rating:5,comment:'Good service'}:null,...overrides};
- const context={c,state:{user:{role},partners:[{id:1,name:'Legal partner',phone:'+998905555555',category:'legal',region:'Qashqadaryo',hours:'09-18',contractStatus:'active'},{id:2,name:'Doctor',phone:'+998906666666',category:'medical',contractStatus:'active'},{id:3,name:'Expired lawyer',phone:'+998907777777',category:'legal',contractStatus:'expired'}],team:[],authOptions:{},config:{categories:[],regions:[]}},staff:()=>role==='operator',terminal:s=>['completed','cancelled'].includes(s.status),
+ const context={c,state:{user:{role},partners:[{id:1,name:'Legal partner',phone:'+998905555555',category:'legal',region:'Qashqadaryo',hours:'09-18',contractStatus:'active'},{id:2,name:'Doctor',phone:'+998906666666',category:'medical',contractStatus:'active'},{id:3,name:'Expired lawyer',phone:'+998907777777',category:'legal',contractStatus:'expired'}],team:[],authOptions:{},config:{categories:[],regions:[]}},staff:()=>['operator','director'].includes(role),terminal:s=>['completed','cancelled'].includes(s.status),
  pageLabel:lat=>lat,tr:v=>v,esc:v=>String(v??''),badge:(v,service)=>`<span>${service?'SERVICE:':''}${v}</span>`,category:v=>v,date:()=>'',responsibleName:()=>'',money:v=>String(v),
  subscriptionSummary:()=>'',selectField:(name)=>`<select name="${name}"></select>`,statusOptions:()=>'',statusHelp:()=>'',options:()=>'',roleNames:{},
  coordinatorChoices:()=>[],field:(name)=>`<input name="${name}">`,textareaField:(name)=>`<textarea name="${name}"></textarea>`,icon:()=>'',formError:'',toLocalInput:()=>'',packageName:v=>v,attachmentButton:()=>'',
@@ -81,4 +81,11 @@ test('coordinator sees where the request came from, customers never do',()=>{
  assert.match(render('operator',{history}).html,/Qayerdan keldi<\/dt><dd>instagram \/ cpc \/ noyabr<\/dd>/);
  assert.doesNotMatch(render('operator').html,/Qayerdan keldi/);
  assert.doesNotMatch(render('client',{history}).html,/Qayerdan keldi|instagram/);
+});
+test('only the director sees the permanent delete form inside a request',()=>{
+ const director=render('director').html;
+ assert.match(director,/id="case-delete-form" data-id="1"/);assert.match(director,/name="confirmNumber"/);
+ assert.match(render('director',{status:'completed'}).html,/case-delete-form/);
+ assert.doesNotMatch(render('operator').html,/case-delete-form/);
+ assert.doesNotMatch(render('client').html,/case-delete-form/);
 });
