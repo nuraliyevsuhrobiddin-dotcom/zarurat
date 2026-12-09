@@ -529,5 +529,11 @@ export const staticCyr = {
   "Bloklangan": "Блокланган",
   "Telefon raqami tasdiqlandi.": "Телефон рақами тасдиқланди.",
   "Bu imkoniyat hali yoqilmagan.": "Бу имконият ҳали ёқилмаган.",
-  "Hisob holati yangilandi.": "Ҳисоб ҳолати янгиланди."
+  "Hisob holati yangilandi.": "Ҳисоб ҳолати янгиланди.",
+  "Tahrirlash": "Таҳрирлаш",
+  "Manzil": "Манзил",
+  "Tanlang": "Танланг",
+  // Values the server writes itself (history author, default preferred time), never customer text.
+  "Tizim": "Тизим",
+  "Istalgan vaqt": "Исталган вақт"
 };
