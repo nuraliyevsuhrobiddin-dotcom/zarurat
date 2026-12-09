@@ -34,16 +34,20 @@ const B={new:'📝 Murojaat yuborish',cases:'📋 Murojaatlarim',services:'🗂 
 const menu=keyboard([[B.new],[B.cases,B.services],[B.tariffs,B.contact]]);
 const cancel=keyboard([[B.cancel,B.home]],'Vaziyatni shu yerga yozing…');
 const phoneRequest=keyboard([[{text:B.phone,request_contact:true}],[B.home]],'Pastdagi tugmani bosing');
-const categoryIcons={legal:'⚖️',psychology:'💬',medical:'🩺',speech:'🗣',defectology:'🧩',massage:'💆',children:'🧒',elderly:'👴',women:'🌷',business:'💼',bank:'🏦',documents:'📄',nanny:'🧸',care:'🤝',cleaning:'🧹',repair:'🛠',other:'📌'};
+const categoryIcons={legal:'⚖️',psychology:'💬',medical:'🩺',speech:'🗣',massage:'💆',children:'📚',elderly:'👴',women:'🌷',business:'💼',bank:'🏦',documents:'📄',nanny:'🧸',cleaning:'🧹',repair:'🛠',plumber:'🚰',electrician:'⚡',cook:'🍲',serving:'🍽',other:'📌'};
 const categoryLabel=c=>`${categoryIcons[c.id]||'📌'} ${c.name}`;
 const pairs=items=>Array.from({length:Math.ceil(items.length/2)},(_,i)=>items.slice(i*2,i*2+2));
 const categoryMenu=categories=>keyboard([...pairs(categories.map(categoryLabel)),[B.cancel,B.home]],'Yo‘nalishni tanlang');
-// The bot's database step accepts Logoped, Defektolog and Massaj only after migration 020.
-// Until then they stay off the bot menu, so nobody picks a choice the bot would refuse.
-const newCategories=['speech','defectology','massage'];
+// The bot's database step learns new services from migrations: Logoped and Massaj from 020;
+// Santexnik, Elektrik, Oshpaz and Dasturxon servirovkasi from 021. Until a migration is
+// applied its services stay off the bot menu, so nobody picks a choice the bot would refuse.
+const laterCategories=[['zar_service_catalog_ready',['plumber','electrician','cook','serving']],['zar_service_categories_ready',['speech','massage']]];
 async function botCategories(db){
- const ready=await db('rpc/zar_service_categories_ready',{method:'POST',body:{}}).then(value=>value===true).catch(()=>false);
- return ready?publicConfig.categories:publicConfig.categories.filter(c=>!newCategories.includes(c.id));
+ const ready=rpc=>db(`rpc/${rpc}`,{method:'POST',body:{}}).then(value=>value===true).catch(()=>false);
+ const hidden=new Set();
+ // 021 includes everything 020 added, so the older check runs only when 021 is missing.
+ for(const [rpc,ids] of laterCategories){if(await ready(rpc))break;ids.forEach(id=>hidden.add(id));}
+ return publicConfig.categories.filter(c=>!hidden.has(c.id));
 }
 const caseMenu=cases=>keyboard([...pairs(cases.map(c=>c.number)),[B.new,B.home]]);
 const money=value=>String(value).replace(/\B(?=(\d{3})+(?!\d))/g,' ');

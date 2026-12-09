@@ -1,4 +1,4 @@
-﻿import { publicConfig } from './supabase-api.js?v=2';
+﻿import { publicConfig } from './supabase-api.js?v=3';
 let authContext=0;
 const pendingReads=new Set();
 export function cancelApiReads(){

@@ -42,6 +42,21 @@
       "has": [{"type": "host", "value": "zaruriyat.uz"}],
       "destination": "https://www.zaruriyat.uz/:path",
       "permanent": true
+    },
+    {
+      "source": "/xizmatlar/defektolog/:rest*",
+      "destination": "/xizmatlar/logoped/",
+      "permanent": true
+    },
+    {
+      "source": "/xizmatlar/bolalar-uchun-yordam/:rest*",
+      "destination": "/xizmatlar/bolalar-talimi/",
+      "permanent": true
+    },
+    {
+      "source": "/xizmatlar/qarovchi/:rest*",
+      "destination": "/xizmatlar/keksalar-uchun-yordam/",
+      "permanent": true
     }
   ],
   "rewrites": [

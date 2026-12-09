@@ -6,20 +6,20 @@ import { subscriptionSummary } from './subscription-summary.js?v=2';
 import { createRegistrationFlow } from './registration-flow.js?v=2';
 import { createPresentation } from './presentation.js';
 import { createRequestDrafts, requestDraftContext, sameRequestDraftValues } from './request-drafts.js';
-import { checkoutQuotaRows, serviceMatches, createServiceSelection, verifiedContactDetails } from './product-details.js?v=2';
+import { checkoutQuotaRows, serviceMatches, createServiceSelection, verifiedContactDetails } from './product-details.js?v=3';
 import { staticCyr } from './ui-localization.js';
-import { api, resetApiContext, cancelApiReads } from './api.js?v=4';
+import { api, resetApiContext, cancelApiReads } from './api.js?v=5';
 import { packageName, packageTiers } from './package-tiers.js';
 import { normalizeLogin, normalizePhone } from './auth-input.js';
 import { authDestination, checkoutReturn, checkoutAuthLink, requestReturn, requestAuthLink } from './auth-navigation.js?v=2';
 import { siteContent } from './site-content.js?v=12';
 import { paymentMethods, cardPaymentNote, manualPaymentInfo } from './manual-payment.js?v=2';
 import { captureLeadSource, readLeadSource } from './lead-source.js?v=1';
-import { serviceContent } from './service-content.js?v=2';
-import { mobileCategoryGroups, categoryIcons, mobileSectionDescriptions } from './mobile-navigation.js?v=3';
+import { serviceContent } from './service-content.js?v=3';
+import { mobileCategoryGroups, categoryIcons, mobileSectionDescriptions } from './mobile-navigation.js?v=4';
 import { requestContact, teamGroups, resetWorkspace, coordinatorChoices, workspaceViewAllowed } from './workspace-roles.js?v=4';
 import {requestAccessNotice,requestAccessPolicy} from './request-access.js?v=3';
-import { requestStatuses, sectionHelp, copyTranslations } from './interface-copy.js?v=4';
+import { requestStatuses, sectionHelp, copyTranslations } from './interface-copy.js?v=5';
 import { notificationCopy } from './notification-copy.js?v=3';
 import { notificationChanges } from './notification-alerts.js?v=2';
 import { deadlineChanges } from './case-deadline.js';
@@ -83,7 +83,9 @@ const date = (d, time = false) => {
  return `${pad(value.getDate())}.${pad(value.getMonth()+1)}.${value.getFullYear()}${time?` · ${pad(value.getHours())}:${pad(value.getMinutes())}`:''}`;
 };
 const staff = () => ['operator', 'director'].includes(state.user?.role);
-const category = id => tr(state.config?.categories.find(c => c.id === id)?.name || id || 'Boshqa');
+// Records saved before migration 021 may still carry a retired service; show the service that replaced it.
+const retiredCategories = { defectology:'speech', care:'elderly' };
+const category = id => tr(state.config?.categories.find(c => c.id === (retiredCategories[id] || id))?.name || id || 'Boshqa');
 const terminal = c => ['completed', 'cancelled'].includes(c.status);
 const overdue = c => c.dueAt && new Date(c.dueAt) < new Date() && !terminal(c);
 const paths = {
@@ -94,7 +96,9 @@ const paths = {
  home:'m3 10 9-7 9 7v10H3V10Zm6 10v-7h6v7', file:'M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 12h8M8 16h8', users:'M17 21v-2a6 6 0 0 0-12 0v2M15 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM19 4a4 4 0 0 1 0 7M20 15a5 5 0 0 1 3 5',
  briefcase:'M3 7h18v14H3V7Zm5 0V3h8v4M3 12c6 4 12 4 18 0M10 13h4', chart:'M4 3v18h17M8 16v-4M13 16V7M18 16V3', bell:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4', logout:'M9 3H4v18h5M9 12h12m-4-4 4 4-4 4', menu:'M4 6h16M4 12h16M4 18h16',
  scale:'M12 3v18M5 21h14M4 7h16M5 7l-4 7h8L5 7Zm14 0-4 7h8l-4-7Z', medical:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3Z', sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2M12 20v2M2 12h2M20 12h2M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2', tool:'M14 6a5 5 0 0 0-6 6L2 18l4 4 6-6a5 5 0 0 0 6-6l-4 2-2-2 2-4Z', bank:'m2 8 10-5 10 5H2Zm2 12h16M2 23h20M5 10v8M12 10v8M19 10v8',
- puzzle:'M5 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H5v-4a2 2 0 1 0 0-4V7Z', lotus:'M12 18c-4.4 0-8-3-8-7 3.5 0 6.3 2 8 5 1.7-3 4.5-5 8-5 0 4-3.6 7-8 7Zm0-2c-1.8-2.5-1.8-6.5 0-10 1.8 3.5 1.8 7.5 0 10Z',
+ puzzle:'M5 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H5v-4a2 2 0 1 0 0-4V7Z',
+ book:'M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2V5Zm0 15a2 2 0 0 0 2 2h14v-4M8 7h8M8 11h5', drop:'M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Zm-3 11a3 3 0 0 0 3 3',
+ bolt:'M13 2 4 14h7l-1 8 9-12h-7l1-8Z', chef:'M7 14a4 4 0 0 1-.6-7.9 5.5 5.5 0 0 1 11.2 0A4 4 0 0 1 17 14v6H7v-6ZM7 17h10', dish:'M3 18h18M5 18a7 7 0 0 1 14 0M12 8V6M10 6h4M2 21h20', lotus:'M12 18c-4.4 0-8-3-8-7 3.5 0 6.3 2 8 5 1.7-3 4.5-5 8-5 0 4-3.6 7-8 7Zm0-2c-1.8-2.5-1.8-6.5 0-10 1.8 3.5 1.8 7.5 0 10Z',
  message:'M21 3H3v14h4v4l5-4h9V3ZM7 8h10M7 12h6', mic:'M9 4a3 3 0 0 1 6 0v8a3 3 0 0 1-6 0V4ZM5 10v2a7 7 0 0 0 14 0v-2M12 19v4M8 23h8', copy:'M8 8h13v13H8V8ZM16 8V3H3v13h5', download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5', star:'m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6Z'
 };
 const icon = (name, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name] || paths.heart}"/></svg>`;

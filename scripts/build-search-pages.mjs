@@ -6,24 +6,26 @@ import {serviceContent} from '../public/service-content.js';
 import {siteContent} from '../public/site-content.js';
 
 export const searchOrigin='https://www.zaruriyat.uz';
-export const serviceSlugs={legal:'huquqiy-yordam',psychology:'psixolog',medical:'tibbiy-mutaxassis',speech:'logoped',defectology:'defektolog',massage:'massaj',children:'bolalar-uchun-yordam',elderly:'keksalar-uchun-yordam',women:'ayollar-uchun-yordam',business:'tadbirkorlik-maslahati',bank:'bank-kredit-maslahati',documents:'hujjatlar',nanny:'enaga',care:'qarovchi',cleaning:'uy-tozalash',repair:'usta-tamirlash',other:'kerakli-xizmatni-aniqlash'};
+export const serviceSlugs={legal:'huquqiy-yordam',psychology:'psixolog',medical:'tibbiy-mutaxassis',speech:'logoped',massage:'massaj',children:'bolalar-talimi',elderly:'keksalar-uchun-yordam',women:'ayollar-uchun-yordam',business:'tadbirkorlik-maslahati',bank:'bank-kredit-maslahati',documents:'hujjatlar',nanny:'enaga',cleaning:'uy-tozalash',repair:'usta-tamirlash',plumber:'santexnik',electrician:'elektrik',cook:'oshpaz',serving:'dasturxon-servirovkasi',other:'kerakli-xizmatni-aniqlash'};
 const preparation={
  legal:'Masalangiz aliment, nikoh, meros yoki mulk bilan bog‘liqligini yozing. Hujjat bor-yo‘qligini koordinator bilan aniqlashtirasiz.',
  psychology:'Kim uchun maslahat kerakligi, qulay vaqt va maslahat shakli bo‘yicha istagingizni yozishingiz mumkin.',
  medical:'Qaysi mutaxassis yoki klinika kerakligi va qabul uchun qulay vaqtni ayting. Platforma tashxis qo‘ymaydi; qabulni tashkil etishga ko‘maklashadi.',
- speech:'Kim uchun kerakligi (bola yoki katta yoshli), yoshi va nutqda qanday qiyinchilik borligini yozing. Mashg‘ulot vaqti koordinator bilan kelishiladi.',
- defectology:'Bolaning yoshi, rivojlanishdagi qaysi qiyinchilik sizni xavotirga solayotgani va mutaxassis xulosasi bor-yo‘qligini yozing.',
+ speech:'Kim uchun kerakligi (bola yoki katta yoshli), yoshi, nutqda yoki rivojlanishda qanday qiyinchilik borligi va mutaxassis xulosasi bor-yo‘qligini yozing. Mashg‘ulot vaqti koordinator bilan kelishiladi.',
  massage:'Qanday massaj kerakligi, kim uchun, uyda yoki markazda o‘tkazish va qulay vaqtni yozing. Shifokor tavsiyasi bo‘lsa, uni ham ayting.',
- children:'Bolaning yoshi va qanday kundalik yordam yoki maslahat kerakligini qisqacha tushuntiring.',
+ children:'Bolaning yoshi, sinfi, qaysi fan yoki ko‘nikma bo‘yicha yordam kerakligi va qulay vaqtni yozing.',
  elderly:'Yaqiningizga kundalik yordam, hujjat yoki qabulni tashkil etishdan qaysi biri kerakligini ayting.',
  women:'Oilaviy, huquqiy yoki maslahatga oid vaziyatingizni qisqacha yozing. Kerakli yo‘nalish suhbatda aniqlashtiriladi.',
  business:'Hujjat, shartnoma yoki tashkilotga murojaat bo‘yicha qanday maslahat kerakligini ko‘rsating.',
  bank:'Qaysi bank hujjati yoki murojaat tartibi bo‘yicha savolingiz borligini yozing. Kredit ajratish qarorini bank qabul qiladi.',
  documents:'Qaysi hujjat, ariza, uy-joy yoki kadastr masalasi bo‘yicha yordam kerakligini tushuntiring.',
  nanny:'Bolaning yoshi, qarash kerak bo‘lgan kunlar va soatlar hamda oilangiz talablarini yozing.',
- care:'Yaqiningizning kundalik parvarish ehtiyoji va qarovchi kerak bo‘lgan vaqtni aniqlashtiring.',
  cleaning:'Tozalanadigan joy, taxminiy ish hajmi va sizga qulay vaqtni ayting.',
- repair:'Santexnika, elektr yoki boshqa maishiy ta’mirlashdan qaysi ish kerakligini va manzil hududini yozing.',
+ repair:'Qanday ta’mirlash yoki uy yumushi kerakligini va manzil hududini yozing.',
+ plumber:'Nosozlik qayerda ekanini (quvur, kran, unitaz, vanna yoki isitish) va manzil hududini yozing. Suv oqayotgan bo‘lsa, buni ham ayting.',
+ electrician:'Qanday nosozlik borligini (rozetka, chiroq, simlar yoki avtomat) va manzil hududini yozing. Xavfli holatda avval elektrni o‘chiring.',
+ cook:'Tadbir turi, sana, mehmonlar soni va qaysi taomlar kerakligini yozing.',
+ serving:'Tadbir turi, sana, mehmonlar soni va dasturxon qanday bezalishini xohlashingizni yozing.',
  other:'Muammoni o‘z so‘zingiz bilan yozing. Xizmat nomini bilish shart emas; koordinator yo‘nalishni aniqlashga yordam beradi.'
 };
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -56,7 +58,7 @@ export function enhanceSearchHome(html){
 
 export async function buildSearchPages(output='public'){
  const dir=resolve(output);const root=resolve('.');if(!dir.startsWith(root+'/')&&!dir.startsWith(root+'\\'))throw Error('Output must be inside workspace');
- const pages=[{path:'/xizmatlar/',title:'Qarshida xizmatlar va mutaxassis topish | ZARURIYAT',description:'Qarshida oilangiz uchun kerakli xizmatni toping. Huquqiy maslahat, enaga, qarovchi, klining va usta bo‘yicha koordinatorga murojaat qoldiring.',heading:'Qarshida kerakli xizmatni toping',content:'<p>Yo‘nalishni tanlang. Koordinator ehtiyojingizni aniqlashtirib, mavjud hamkor va xizmat shartlarini siz bilan kelishadi.</p>'+catalog()},
+ const pages=[{path:'/xizmatlar/',title:'Qarshida xizmatlar va mutaxassis topish | ZARURIYAT',description:'Qarshida oilangiz uchun kerakli xizmatni toping. Huquqiy maslahat, enaga, oshpaz, santexnik, elektrik va usta bo‘yicha koordinatorga murojaat qoldiring.',heading:'Qarshida kerakli xizmatni toping',content:'<p>Yo‘nalishni tanlang. Koordinator ehtiyojingizni aniqlashtirib, mavjud hamkor va xizmat shartlarini siz bilan kelishadi.</p>'+catalog()},
  {path:'/qanday-ishlaydi/',title:'Murojaat va koordinator qanday ishlaydi? | ZARURIYAT Qarshi',description:'ZARURIYAT’da murojaat yuborish, koordinator qo‘ng‘irog‘i, mutaxassis topish va ish holatini kuzatish tartibi.',heading:'Murojaatdan xizmat natijasigacha',content:stepsMarkup+actions()+'<section class="search-section"><h2>To‘lov va kelishuv</h2><p>Murojaat yuborish avtomatik to‘lov emas. Xizmat hajmi, narxi, bajarish vaqti va hamkor mavjudligi alohida kelishiladi.</p><h2>Murojaatni qanday kuzataman?</h2><p>Murojaatlaringiz va ularning holati shaxsiy kabinetda ko‘rinadi: <a class="search-text-link" href="/#login">Kabinetga kirish</a>. Telegram botni ulasangiz, holat o‘zgarganda botga xabar keladi.</p></section>'},
  {path:'/aloqa/',title:'Aloqa: Qarshi Yoshlar texnoparki | ZARURIYAT',description:'ZARURIYAT bilan bog‘laning: +998 55 406 77 55. Qarshi shahri, Yoshlar texnoparki. Onlayn murojaat qabul qilish 24/7. Koordinator orqali murojaat qoldiring.',heading:'ZARURIYAT bilan bog‘lanish',content:'<section class="search-section">'+contact+'</section>'+actions()+'<section class="search-section"><h2>Qaysi hududda ishlaymiz?</h2><p>Dastlab Qarshi shahrida murojaatlarni muvofiqlashtiramiz. Qashqadaryoning boshqa tumanlaridagi xizmat imkoniyatini koordinator bilan alohida aniqlashtiring.</p><h2>Murojaatdan keyin nima bo‘ladi?</h2><p>Koordinator murojaatingizni ko‘rib chiqib, siz bilan bog‘lanadi. Xizmatning bajarish vaqti mavjud mutaxassis va kelishuvga bog‘liq.</p></section>'}];
  for(const c of publicConfig.categories){const copy=serviceContent[c.id];pages.push({path:servicePath(c.id),title:`Qarshida ${c.name.toLocaleLowerCase('uz')} | ZARURIYAT`,description:`${copy.summary[0]}. Qarshida koordinatorga murojaat qoldiring; xizmat shartlari alohida kelishiladi.`,heading:`Qarshida ${c.name.toLocaleLowerCase('uz')}`,service:c,content:`<p class="search-lead">${esc(copy.summary[0])}</p><p>${esc(copy.detail[0])}</p>${actions(c.id)}<section class="search-section"><h2>Murojaatda nimalarni aytish kerak?</h2><p>${esc(preparation[c.id])}</p><h2>Keyingi qadamlar</h2>${stepsMarkup}<h2>Narx va vaqt</h2><p>Hamkor mavjudligi, xizmat hajmi, narxi va vaqti koordinator orqali kelishiladi. Murojaat yuborish avtomatik to‘lov emas.</p><a class="search-text-link" href="/xizmatlar/">Boshqa xizmatlarni ko‘rish →</a></section>`});}

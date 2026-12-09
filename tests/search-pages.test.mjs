@@ -10,9 +10,9 @@ test('search pages have real canonical URLs and service-specific enquiry links w
  const cache=resolve('.cache');await mkdir(cache,{recursive:true});const dir=await mkdtemp(join(cache,'seo-tests-'));
  try{
   await writeFile(join(dir,'index.html'),await readFile('public/index.html','utf8'));
-  const result=await buildSearchPages(dir);assert.equal(result.pages,21);
+  const result=await buildSearchPages(dir);assert.equal(result.pages,23);
   const sitemap=await readFile(join(dir,'sitemap.xml'),'utf8');
-  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(new Set(urls).size,21);
+  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.equal(new Set(urls).size,23);
   assert.ok(urls.every(u=>u.startsWith(searchOrigin+'/')&&!/[#?]/.test(u)));
   const titles=new Set();
   for(const url of urls){

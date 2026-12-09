@@ -56,6 +56,12 @@ bekor qiladi. Buning uchun 016 dan keyin `migrations/017_manual_subscription_pay
 kerak. Rekvizitlar `public/site-content.js` dagi `bank` maydonlariga yoziladi; bo'sh
 bo'lsa mijozga rekvizitni koordinatordan so'rash aytiladi.
 
+Xizmatlar katalogi (2026-yil dekabr): Santexnik, Elektrik, Oshpaz xizmati va Dasturxon servirovkasi qo‘shildi;
+Logoped va Defektolog bitta «Logoped va defektolog» xizmatiga birlashtirildi; «Qarovchi topish» olib tashlandi
+(uning murojaat va hamkorlari «Keksalar uchun yordam»ga o‘tadi); «Bolalar uchun yordam» endi «Bolalar ta’limi»,
+«Enaga topish» endi «Enagalik xizmati». Mavjud bazada `migrations/021_service_catalog_update.sql` ni bajaring:
+u Telegram bot ro‘yxatini yangilaydi va eski yo‘nalishdagi hamkorlarni ko‘chiradi. Qayta bajarish xavfsiz.
+
 ## Chegaralar
 
 Telegram botda har kim saytdagidek murojaat qoldiradi: bir marta raqamini yuboradi,

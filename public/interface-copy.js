@@ -2,13 +2,16 @@
 export const categoryTitles = {
  legal:['Huquqiy maslahat','Ҳуқуқий маслаҳат'], psychology:['Psixologik maslahat','Психологик маслаҳат'],
  medical:['Shifokorga yo‘naltirish','Шифокорга йўналтириш'],
- speech:['Logoped xizmati','Логопед хизмати'], defectology:['Defektolog xizmati','Дефектолог хизмати'], massage:['Massaj xizmati','Массаж хизмати'],
- children:['Bolalar uchun yordam','Болалар учун ёрдам'],
+ speech:['Logoped va defektolog','Логопед ва дефектолог'], massage:['Massaj xizmati','Массаж хизмати'],
+ children:['Bolalar ta’limi','Болалар таълими'],
  elderly:['Keksalar uchun yordam','Кексалар учун ёрдам'], women:['Ayollar uchun yordam','Аёллар учун ёрдам'],
  business:['Tadbirkorlik bo‘yicha maslahat','Тадбиркорлик бўйича маслаҳат'], bank:['Bank va kredit bo‘yicha maslahat','Банк ва кредит бўйича маслаҳат'],
- documents:['Hujjatlar bo‘yicha yordam','Ҳужжатлар бўйича ёрдам'], nanny:['Enaga topish','Энага топиш'],
- care:['Qarovchi topish','Қаровчи топиш'], cleaning:['Uy tozalash','Уй тозалаш'],
- repair:['Usta va ta’mirlash','Уста ва таъмирлаш'], other:['Kerakli xizmatni aniqlash','Керакли хизматни аниқлаш']
+ documents:['Hujjatlar bo‘yicha yordam','Ҳужжатлар бўйича ёрдам'], nanny:['Enagalik xizmati','Энагалик хизмати'],
+ cleaning:['Uy tozalash','Уй тозалаш'],
+ repair:['Usta va ta’mirlash','Уста ва таъмирлаш'],
+ plumber:['Santexnik','Сантехник'], electrician:['Elektrik','Электрик'],
+ cook:['Oshpaz xizmati','Ошпаз хизмати'], serving:['Dasturxon servirovkasi','Дастурхон сервировкаси'],
+ other:['Kerakli xizmatni aniqlash','Керакли хизматни аниқлаш']
 };
 export const requestStatuses = {
  received:{title:['Yangi murojaat','Янги мурожаат'],help:['Murojaat kelib tushdi. Mijozga hali qo‘ng‘iroq qilinmagan.','Мурожаат келиб тушди. Мижозга ҳали қўнғироқ қилинмаган.']},
