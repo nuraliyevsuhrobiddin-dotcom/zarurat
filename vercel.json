@@ -44,17 +44,17 @@
       "permanent": true
     },
     {
-      "source": "/xizmatlar/defektolog/:rest*",
+      "source": "/xizmatlar/defektolog(/.*)?",
       "destination": "/xizmatlar/logoped/",
       "permanent": true
     },
     {
-      "source": "/xizmatlar/bolalar-uchun-yordam/:rest*",
+      "source": "/xizmatlar/bolalar-uchun-yordam(/.*)?",
       "destination": "/xizmatlar/bolalar-talimi/",
       "permanent": true
     },
     {
-      "source": "/xizmatlar/qarovchi/:rest*",
+      "source": "/xizmatlar/qarovchi(/.*)?",
       "destination": "/xizmatlar/keksalar-uchun-yordam/",
       "permanent": true
     }
