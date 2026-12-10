@@ -16,7 +16,7 @@ export function workspaceViewAllowed(role,view){
  const shared=['overview','cases','menu','settings'];
  if(shared.includes(view))return ['client','operator','director'].includes(role);
  if(view==='packages')return ['client','operator','director'].includes(role);
- if(['partners','clients','notifications'].includes(view))return ['operator','director'].includes(role);
+ if(['partners','clients','notifications','calls'].includes(view))return ['operator','director'].includes(role);
  return view==='team'&&role==='director';
 }
 

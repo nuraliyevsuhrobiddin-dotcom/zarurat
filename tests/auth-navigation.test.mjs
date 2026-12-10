@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { authDestination, checkoutReturn, checkoutAuthLink, requestReturn, requestAuthLink } from '../public/auth-navigation.js';
+import { authDestination, callReturn, checkoutReturn, checkoutAuthLink, requestReturn, requestAuthLink } from '../public/auth-navigation.js';
 
 test('login and registration resume the selected checkout, including after switching tabs', () => {
   for (const tier of ['STANDARD', 'COMFORT', 'PREMIUM']) {
@@ -33,4 +33,11 @@ test('a guest who opens the request form registers first and then returns to the
   assert.equal(requestReturn(`#register?${new URLSearchParams({ return: 'request?category=LEGAL&package=GOLD&next=//evil' })}`), 'request');
   assert.equal(requestReturn(`#register?${new URLSearchParams({ return: 'requests/../cabinet/team' })}`), '');
   assert.equal(requestAuthLink('register', 'https://evil.example'), '#register?return=request');
+});
+
+test('a guest who wants to call the centre returns to the call page after signing in', () => {
+  assert.equal(authDestination('#login?return=call', 'client'), 'call');
+  assert.equal(authDestination('#register?return=call', 'client'), 'call');
+  assert.equal(authDestination('#login?return=call', 'operator'), 'cabinet/overview');
+  for (const target of ['call?x=1', 'calls', 'cabinet/calls', '//call']) assert.equal(callReturn(`#login?${new URLSearchParams({ return: target })}`), '');
 });

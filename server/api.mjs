@@ -6,6 +6,7 @@ import {normalizeTrackingKey,shortenTrackingKey} from './tracking-key.mjs';
 import {arrangePartner,removeArrangedPartner,partnerCaseCounts} from './case-partners.mjs';
 import {withProfile,partnerView,partnerPhoto} from './partner-profile.mjs';
 import {handleCaseDeletion} from './case-deletion.mjs';
+import {handleWebCalls} from './web-calls.mjs';
 import { createDatabase, HttpError, query } from './db.mjs';
 import { digest, sessionCookie, currentUser, createSession, hashPassword, requireRole, validateOrigin, rateLimit } from './security.mjs';
 import { compare } from 'bcryptjs';
@@ -111,11 +112,13 @@ export function createHandler({ db = createDatabase(), env = process.env } = {})
       const deletionResult=editResult===undefined?await handleCaseDeletion({path,method,user,body,url,db}):undefined;
       const accountResult=await handleAccount({path,method,user,body,req,db,env});
       const paymentResult=await handlePaymentRoute({path,method,user,body,req,db,env});
+      const callResult=await handleWebCalls({path,method,user,body,req,db,env});
 
       if(editResult!==undefined)result=editResult;
       else if(deletionResult!==undefined)result=deletionResult;
       else if(paymentResult!==undefined)result=paymentResult;
       else if(accountResult!==undefined)result=accountResult;
+      else if(callResult!==undefined)result=callResult;
       else if(path==='/telegram/webhook'&&method==='POST')result=await handleTelegramWebhook(req,body,db,env);
       else if(path==='/jobs/notifications'&&method==='GET'){
         requireJob(req,env);result=await drainNotifications(db,env);
