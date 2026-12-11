@@ -10,10 +10,8 @@ test('coordinator choices never include partner or customer accounts',()=>{
 
 test('workspace routes separate coordinator and director sections; partners have no cabinet',()=>{
  for(const role of ['client','operator','director'])for(const view of ['overview','cases','menu','settings'])assert.equal(workspaceViewAllowed(role,view),true);
- for(const view of ['overview','cases','menu','settings','partners','clients','packages','notifications','calls','team'])assert.equal(workspaceViewAllowed('partner',view),false);
- for(const view of ['partners','clients','packages','notifications','calls'])assert.equal(workspaceViewAllowed('operator',view),true);
- assert.equal(workspaceViewAllowed('director','calls'),true);
- assert.equal(workspaceViewAllowed('client','calls'),false);
+ for(const view of ['overview','cases','menu','settings','partners','clients','packages','notifications','team'])assert.equal(workspaceViewAllowed('partner',view),false);
+ for(const view of ['partners','clients','packages','notifications'])assert.equal(workspaceViewAllowed('operator',view),true);
  assert.equal(workspaceViewAllowed('operator','team'),false);
  assert.equal(workspaceViewAllowed('director','team'),true);
  assert.equal(workspaceViewAllowed('client','clients'),false);

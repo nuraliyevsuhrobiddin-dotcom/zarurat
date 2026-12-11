@@ -14,8 +14,6 @@ export const mobileSectionDescriptions = {
  clients:['Mijozlarning hisoblari va ma’lumotlari','Мижозларнинг ҳисоблари ва маълумотлари'],
  packages:['Obuna muddati va qolgan maslahatlar','Обуна муддати ва қолган маслаҳатлар'],
  notifications:['Ichki xabarlar va yetkazish holati','Ички хабарлар ва етказиш ҳолати'],
- calls:['Saytdan keladigan ovozli qo‘ng‘iroqlar','Сайтдан келадиган овозли қўнғироқлар'],
- call:['Koordinator bilan internet orqali gaplashing','Координатор билан интернет орқали гаплашинг'],
  team:['Rahbar, koordinator va hamkor hisoblari','Раҳбар, координатор ва ҳамкор ҳисоблари'],
  services:['19 yo‘nalishdan keraklisini tanlang','19 йўналишдан кераклисини танланг'],
  request:['Ism, telefon va qisqa izoh','Исм, телефон ва қисқа изоҳ'],

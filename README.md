@@ -62,14 +62,10 @@ Logoped va Defektolog bitta «Logoped va defektolog» xizmatiga birlashtirildi; 
 «Enaga topish» endi «Enagalik xizmati». Mavjud bazada `migrations/021_service_catalog_update.sql` ni bajaring:
 u Telegram bot ro‘yxatini yangilaydi va eski yo‘nalishdagi hamkorlarni ko‘chiradi. Qayta bajarish xavfsiz.
 
-Internet orqali qo‘ng‘iroq (`#call`): hisobga kirgan mijoz saytdan koordinatorga ovozli qo‘ng‘iroq qiladi,
-koordinator yoki rahbar kabinetdagi «Qo‘ng‘iroqlar» bo‘limida qabul qilishni yoqib, brauzerda javob beradi.
-Ovoz brauzerlar orasida shifrlangan holda o‘tadi va yozib olinmaydi; server faqat ulanish ma’lumotini
-almashtiradi. Hech kim onlayn bo‘lmasa yoki javob berilmasa, Telegram ulangan xodimlarga «qayta qo‘ng‘iroq
-qiling» xabari boradi (faqat ism, telefon kabinetda). `migrations/022_web_calls.sql` ni 021 dan keyin bajaring.
-Mobil internet va qattiq tarmoqlarda ulanish ishonchli bo‘lishi uchun ixtiyoriy Cloudflare TURN kalitini
-`CLOUDFLARE_TURN_KEY_ID` va `CLOUDFLARE_TURN_API_TOKEN` ga yozing; bo‘lmasa faqat STUN ishlatiladi.
-Qabul yoqilgan har bir kabinet har 5 soniyada serverga so‘rov yuboradi (soatiga ~720 ta).
+Kompyuterdan qo‘ng‘iroq: kabinetdagi murojaatlar ro‘yxati va murojaat ichidagi mijoz/hamkor raqamlari `tel:`
+havolalar. Windows'da **Phone Link** markazning Android telefoniga Bluetooth orqali ulangan bo‘lsa (Settings → Apps →
+Default apps → protocol bo‘yicha TEL → Phone Link), raqam bosilganda qo‘ng‘iroq telefon SIM-kartasi orqali ketadi
+va koordinator kompyuter naushnigida gaplashadi.
 
 ## Chegaralar
 

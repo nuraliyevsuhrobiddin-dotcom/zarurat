@@ -23,13 +23,8 @@ export function requestReturn(hash) {
   return 'request' + (safe.size ? '?' + safe : '');
 }
 
-// A guest who pressed "call over the internet" returns to the call page after signing in.
-export function callReturn(hash) {
-  return returnTarget(hash) === 'call' ? 'call' : '';
-}
-
 export function authDestination(hash, role) {
-  return role === 'client' && (checkoutReturn(hash) || requestReturn(hash) || callReturn(hash)) || 'cabinet/overview';
+  return role === 'client' && (checkoutReturn(hash) || requestReturn(hash)) || 'cabinet/overview';
 }
 
 export function checkoutAuthLink(mode, tier) {

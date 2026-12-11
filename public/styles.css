@@ -778,6 +778,8 @@ tr.clickable:hover { background: #f7f9fc; }
 .telegram-msg-bubble { background: var(--c-blue-light); border-left: 3px solid var(--c-blue); padding: 9px 13px; border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: 12px; line-height: 1.55; color: #1e3a8a; white-space: pre-wrap; }
 .tel-link { display: inline-flex; align-items: center; gap: 6px; color: var(--c-blue); font-weight: 700; background: var(--c-blue-light); padding: 5px 11px; border-radius: var(--r-sm); transition: all .15s; }
 .tel-link:hover { background: var(--c-blue-mid); }
+.case-call-link { margin: 6px 6px 0 0; padding: 4px 10px; font-size: 12.5px; white-space: nowrap; }
+.case-call-link svg { width: 14px; height: 14px; }
 
 /* ─── FILES ───────────────────────────────── */
 .file-list { display: flex; gap: 8px; flex-wrap: wrap; }

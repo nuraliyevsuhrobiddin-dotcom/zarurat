@@ -45,8 +45,6 @@ if(env.SUPABASE_URL&&env.SUPABASE_SERVICE_ROLE_KEY){
  catch{add('Migration 020: Logoped, Defektolog and Massaj in the Telegram bot',false,'Apply migrations/020_new_service_categories.sql after 019.');}
  try{add('Migration 021: service catalogue (Santexnik, Elektrik, Oshpaz, Dasturxon; Logoped va defektolog)',await db('rpc/zar_service_catalog_ready',{method:'POST',body:{}})===true,'Apply migrations/021_service_catalog_update.sql after 020.');}
  catch{add('Migration 021: service catalogue (Santexnik, Elektrik, Oshpaz, Dasturxon; Logoped va defektolog)',false,'Apply migrations/021_service_catalog_update.sql after 020.');}
- try{add('Migration 022: voice calls from the website',await db('rpc/zar_web_calls_ready',{method:'POST',body:{}})===true,'Apply migrations/022_web_calls.sql after 021.');}
- catch{add('Migration 022: voice calls from the website',false,'Apply migrations/022_web_calls.sql after 021.');}
  if(env.FEATURE_STAGE2==='true'||telegramReady(env)||telegramFeaturesRequested){
   for(const [table,fields] of [['users','blocked_at,phone_verified_at,telegram_chat_id'],['telegram_links','token_hash'],['otp_challenges','id']]){
    try{await db(table,{query:`select=${fields}&limit=0`});add(`Migration 002: ${table}`,true);}
